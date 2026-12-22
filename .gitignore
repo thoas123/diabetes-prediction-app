@@ -31,7 +31,12 @@ backend/app.db
 backend/model.pkl
 data/pima.csv
 
+
 # Logs and operating-system files
 *.log
 .DS_Store
 Thumbs.db
+# Database TLS certificates
+certs/
+# Experimental Jupyter notebooks
+data/*.ipynb

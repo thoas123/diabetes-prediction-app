@@ -26,6 +26,7 @@ from backend.database import Base, engine, get_db
 from backend.models import AuditLog, Prediction, User
 
 ROOT = Path(__file__).resolve().parents[1]
+
 MODEL_PATH = ROOT / "backend" / "model.joblib"
 REPORT_PATH = ROOT / "ml" / "evaluation.json"
 logger = logging.getLogger("diabetes_screening")
