@@ -1,0 +1,123 @@
+{
+  "model_name": "logistic_regression",
+  "model_version": "pima-20261220T200008Z",
+  "dataset": {
+    "name": "Pima Indians Diabetes Database",
+    "rows": 768,
+    "features": [
+      "pregnancies",
+      "glucose",
+      "blood_pressure",
+      "skin_thickness",
+      "insulin",
+      "bmi",
+      "diabetes_pedigree_function",
+      "age"
+    ],
+    "train_rows": 614,
+    "test_rows": 154,
+    "zero_sentinel_fields": [
+      "glucose",
+      "blood_pressure",
+      "skin_thickness",
+      "insulin",
+      "bmi"
+    ]
+  },
+  "selection": "Highest mean 5-fold training ROC-AUC; no test-set tuning",
+  "cross_validation": {
+    "logistic_regression": {
+      "roc_auc": {
+        "mean": 0.8443812292358803,
+        "std": 0.01797144807573355
+      },
+      "f1": {
+        "mean": 0.6723854281128022,
+        "std": 0.014890752525870273
+      },
+      "recall": {
+        "mean": 0.7009966777408638,
+        "std": 0.04413730981922399
+      },
+      "accuracy": {
+        "mean": 0.7622017859522857,
+        "std": 0.012357868470973832
+      }
+    },
+    "random_forest": {
+      "roc_auc": {
+        "mean": 0.8323394241417498,
+        "std": 0.027154806871104435
+      },
+      "f1": {
+        "mean": 0.6870419096865644,
+        "std": 0.019669828848312917
+      },
+      "recall": {
+        "mean": 0.7287929125138428,
+        "std": 0.03703321462705276
+      },
+      "accuracy": {
+        "mean": 0.7687058509929362,
+        "std": 0.015229130695951394
+      }
+    },
+    "svm": {
+      "roc_auc": {
+        "mean": 0.837141472868217,
+        "std": 0.03458541569444097
+      },
+      "f1": {
+        "mean": 0.6901634795182808,
+        "std": 0.03210161393986998
+      },
+      "recall": {
+        "mean": 0.7616832779623477,
+        "std": 0.05784823930821651
+      },
+      "accuracy": {
+        "mean": 0.7605357856857257,
+        "std": 0.03796105376326841
+      }
+    },
+    "gradient_boosting": {
+      "roc_auc": {
+        "mean": 0.8202353266888152,
+        "std": 0.01768654614532913
+      },
+      "f1": {
+        "mean": 0.63037062464243,
+        "std": 0.015444298721955359
+      },
+      "recall": {
+        "mean": 0.5933554817275747,
+        "std": 0.03651463565191786
+      },
+      "accuracy": {
+        "mean": 0.7573237371717979,
+        "std": 0.01947266267507195
+      }
+    }
+  },
+  "holdout": {
+    "accuracy": 0.7337662337662337,
+    "precision": 0.6031746031746031,
+    "recall_sensitivity": 0.7037037037037037,
+    "specificity": 0.75,
+    "f1": 0.6495726495726496,
+    "roc_auc": 0.8125925925925926,
+    "confusion_matrix": {
+      "tn": 75,
+      "fp": 25,
+      "fn": 16,
+      "tp": 38
+    }
+  },
+  "probability_calibration": "Not validated; probability must not be presented as calibrated clinical risk.",
+  "limitations": [
+    "Small historical cohort restricted to Pima women near Phoenix, Arizona.",
+    "Not representative of other populations or current clinical practice.",
+    "Binary outcome and input measurements do not establish diagnosis.",
+    "Zero sentinels are treated as missing for five measured fields and imputed within folds."
+  ]
+}
